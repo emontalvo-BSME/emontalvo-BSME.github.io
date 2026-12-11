@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RO desalination system · Eligio Montalvo</title>
+<meta name="claude:search" content="An engineering portfolio project page for a single-element seawater reverse osmosis unit designed for private wells hit by saltwater intrusion. Visitors rotate and explode a 3D CAD model, click parts to see their bill-of-materials entry, and change temperature, recovery and membrane age in a live design calculator. Deep teal and steel look with an animated process flow diagram, design steps, drawings and an exploded-view video.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f6,#0d1315);--card:light-dark(#fff,#151d20);--ink:light-dark(#0f1c20,#e6edef);--mute:light-dark(#53656b,#94a7ad);--line:light-dark(#d9e1e4,#263236);--sea:#0b4450;--sea2:#0f5a69;--salt:#f4f8f9;--acc:#ff6a3d;--ok:light-dark(#0b6c7d,#4cc3d4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-bottom:28px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px}
+button,select,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--sea);color:var(--salt);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;gap:20px;align-items:center;height:56px}
+nav b{font-family:Archivo;font-size:16px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav a{color:#cfe3e7;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:#ffffff14;color:#fff}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap"><a href="../" style="padding:0;font-family:Archivo;font-weight:700;font-size:16px;color:#fff">Eligio Montalvo</a><div class="scroll">
+<a href="#model">3D model</a><a href="#role">My role</a><a href="#problem">Problem</a><a href="#flow">How it works</a><a href="#calc">Calculator</a><a href="#steps">Design steps</a><a href="#drawings">Drawings</a><a href="#bom">BOM</a><a href="#limits">Limits</a></div></div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 75% 40%,var(--sea2),var(--sea) 60%);color:var(--salt);padding:40px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:8px 0 16px}
+.hero .tag{color:#9fd3dc;font-size:15px;font-weight:600}
+.hero p{color:#d5e6ea;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:22px}
+.figs div{border-top:1px solid #ffffff2e;padding-top:8px}
+.figs b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Archivo}
+.figs span{font-size:13px;color:#a9cbd2}
+.viewer{position:relative;height:min(64vh,560px);min-height:380px;border-radius:14px;background:radial-gradient(circle at 50% 45%,#1d6f80,#0a3a44 75%);overflow:hidden;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab}
+.vbar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#06262ecc;backdrop-filter:blur(6px);border-radius:10px;padding:8px 12px}
+.vbar label{font-size:14px;display:flex;align-items:center;gap:8px}
+.vbar input[type=range]{width:min(220px,40vw);accent-color:var(--acc)}
+.vbtn{background:#ffffff1a;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.vbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.pinfo{position:absolute;top:12px;left:12px;max-width:min(330px,calc(100% - 24px));background:#f4f8f9f2;color:#0f1c20;border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 6px 24px #0004}
+.pinfo h3{font-size:17px;margin-bottom:4px}
+.pinfo .k{color:#53656b;font-size:13px}
+.pinfo .own{display:inline-block;margin-top:6px;font-size:12px;font-weight:600;color:#fff;background:var(--sea2);padding:2px 8px;border-radius:99px}
+.pinfo .own.tm{background:#6b7a80}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3e7;font-size:15px}
+.hint{position:absolute;top:12px;right:12px;font-size:12px;color:#bfe0e6}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.viewer{order:-1}}
+</style>
+<header class="hero" id="model"><div class="wrap">
+<div>
+<div class="tag">Senior design · Texas A&amp;M University–Kingsville · 2026</div>
+<h1>Seawater-grade RO for wells flooded by the sea</h1>
+<p>A single-membrane reverse osmosis unit that turns well water at Hurricane Katrina storm-surge salinity into 250 gallons a day of low-salt water. I modeled every part in SolidWorks and did the flow calculations, membrane selection, piping and instrumentation.</p>
+<div class="figs">
+<div><b>12,195 mg/L</b><span>design feed salinity (USGS Site 8)</span></div>
+<div><b>250 GPD</b><span>permeate from one SW30-2540</span></div>
+<div><b>340 psi</b><span>worst-case feed pressure</span></div>
+<div><b>125 mg/L</b><span>permeate TDS, target ≤ 300</span></div>
+</div>
+</div>
+<div class="viewer" id="viewer">
+<div class="load" id="load">Loading 3D model… <span id="lp"></span></div>
+<div class="hint">Drag to rotate · scroll to zoom · click a part</div>
+<div class="pinfo" id="pinfo" hidden></div>
+<div class="vbar">
+<label for="ex">Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
+<button class="vbtn" id="xray" aria-pressed="false">See inside vessel</button>
+<button class="vbtn" id="spin" aria-pressed="true">Auto-rotate</button>
+<button class="vbtn" id="reset">Reset view</button>
+</div>
+</div>
+</div></header>
+
+<style>
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.role ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.role li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.role li b{display:block;font-family:Archivo;font-size:17px}
+.role li span{color:var(--mute);font-size:15px}
+.role h3{font-size:15px;color:var(--mute);font-family:Inter;font-weight:600;margin-bottom:10px}
+.role .team li{background:transparent}
+@media(max-width:760px){.role{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="role"><div class="wrap">
+<h2>What I owned</h2>
+<p class="lede">This was a team project. Below is the split, so you can see which parts of the design are mine.</p>
+<div class="role">
+<div><h3>My work</h3><ul>
+<li><b>All SolidWorks modeling</b><span>Every part, the final assembly, the two-sheet drawing with BOM, and the exploded-view animation.</span></li>
+<li><b>Flow calculations</b><span>Recovery, feed and concentrate flows, osmotic pressure, flux, feed pressure and permeate quality (design steps 2–8).</span></li>
+<li><b>Membrane selection</b><span>Sized the element (2.5 in vs 4 in) and chose the DuPont FilmTec SW30-2540 seawater element.</span></li>
+<li><b>Piping and RO instruments</b><span>316 stainless high-pressure fittings, gauges, the concentrate control valve and the pressure-relief valve.</span></li>
+</ul></div>
+<div class="team"><h3>Teammate's work, with my input</h3><ul>
+<li><b>High-pressure pump</b><span>A teammate selected the pump. I recommended a positive-displacement (plunger) pump because it holds a constant flow as the membrane's pressure demand rises with fouling and age.</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+#problem{background:var(--card);border-block:1px solid var(--line)}
+.prob{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:start}
+.ions{display:grid;gap:8px;margin-top:6px}
+.ion{display:grid;grid-template-columns:96px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.ion i{display:block;height:18px;background:var(--sea2);border-radius:3px}
+.ion:first-child i{background:var(--acc)}
+.ion em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.cls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+.cls div{border-left:3px solid var(--acc);padding-left:12px}
+.cls b{font-family:Archivo;font-size:22px;display:block}
+.cls span{font-size:14px;color:var(--mute)}
+@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="problem"><div class="wrap prob">
+<div>
+<h2>Designed for the worst well on record</h2>
+<p>When the sea pushes into a coastal aquifer, private wells turn salty, and household filters can't fix that. To make sure the unit would work anywhere this happens, we designed it for the most extreme case we could find: Site 8 of a USGS study of wells flooded by Hurricane Katrina's storm surge near Lake Pontchartrain.</p>
+<p>That water measures 12,195 mg/L of dissolved ions, which sits at the top of the brackish range. Its ion ratios match standard seawater within 3%, so we treated it as seawater. That decision drove the membrane choice and the pressures.</p>
+<div class="cls">
+<div><b>1,000–15,000</b><span>ppm TDS range called brackish; Site 8 is near the top</span></div>
+<div><b>within 3%</b><span>of seawater ion ratios for Cl, Na, SO₄, Mg and Ca</span></div>
+</div>
+</div>
+<div>
+<h3 style="font-size:18px;margin-bottom:10px">Site 8 feed analysis, mg/L</h3>
+<div class="ions" id="ions"></div>
+<p style="font-size:13px;color:var(--mute);margin-top:12px">Source: Tomaszewski &amp; Lovelace, USGS Circular 1306 (2007), Table 1. Specific conductance 20,500 µS/cm.</p>
+</div>
+</div></section>
+
+<style>
+.flowbox{background:var(--sea);border-radius:14px;padding:18px;color:var(--salt)}
+.flowbox svg{display:block;width:100%;height:auto}
+.flowbox text{fill:#e7f2f4;font:13px Inter,sans-serif}
+.flowbox .t{font:700 14px Archivo,sans-serif;fill:#fff}
+.flowbox .v{fill:#ffb59d;font-weight:600}
+.pipe{fill:none;stroke-width:6;stroke-linecap:round}
+.dash{fill:none;stroke-width:3;stroke-dasharray:6 14;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-20}}
+.fnote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.fnote div{font-size:15px}
+.fnote b{font-family:Archivo;display:block;font-size:17px}
+@media(max-width:760px){.fnote{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="flow"><div class="wrap">
+<h2>How water moves through it</h2>
+<p class="lede">A plunger pump pushes well water into the membrane vessel at about 340 psi. Fresh water crosses the membrane. The brine that stays behind leaves through a valve that sets the system pressure. The numbers on the diagram update with the calculator below.</p>
+<div class="flowbox"><div class="scroll"><svg id="pfd" viewBox="0 0 1000 330" style="min-width:680px" role="img" aria-label="Process flow diagram: well feed, plunger pump, pressure gauge, membrane vessel, permeate outlet, and concentrate line with gauge, relief valve and flow control valve">
+<defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#f0c36a"/><stop offset="1" stop-color="#e3a93f"/></linearGradient></defs>
+<path class="pipe" stroke="#7fb6c2" d="M40 150 H150"/><path class="dash" stroke="#bfe9f1" d="M40 150 H150"/>
+<text x="20" y="120" class="t">Well feed</text><text x="20" y="190" id="f_feed" class="v"></text><text x="20" y="208" id="f_tds"></text>
+<circle cx="190" cy="150" r="38" fill="#2c5aa0" stroke="#fff" stroke-width="2"/><path d="M172 150 h36 M196 138 l12 12 -12 12" stroke="#fff" stroke-width="3" fill="none"/>
+<text x="150" y="215" class="t">Plunger pump</text><text x="150" y="233">positive displacement</text>
+<path class="pipe" stroke="#ff8a63" d="M228 150 H360"/><path class="dash" stroke="#ffd3c4" d="M228 150 H360"/>
+<circle cx="290" cy="105" r="18" fill="#fff"/><path d="M290 105 l9 -8" stroke="#0b4450" stroke-width="3"/><path d="M290 123 V150" stroke="#fff" stroke-width="3"/>
+<text x="250" y="76" class="t">Gauge</text><text x="250" y="60" id="f_p" class="v"></text>
+<rect x="360" y="118" width="380" height="64" rx="32" fill="#e9e5db"/><rect x="380" y="130" width="340" height="40" rx="8" fill="url(#mg)"/>
+<text x="452" y="155" style="fill:#3c2c08;font-weight:600">SW30-2540 membrane in FRP vessel</text>
+<path class="pipe" stroke="#9fe3ef" d="M550 118 V40 H930"/><path class="dash" stroke="#ffffff" d="M550 118 V40 H930"/>
+<text x="770" y="28" class="t">Permeate (fresh water)</text><text x="770" y="64" id="f_perm" class="v"></text><text x="880" y="64" id="f_ptds"></text>
+<path class="pipe" stroke="#ff8a63" d="M740 150 H800 V250 H930"/><path class="dash" stroke="#ffd3c4" d="M740 150 H800 V250 H930"/>
+<circle cx="800" cy="200" r="16" fill="#fff"/><path d="M800 200 l8 -7" stroke="#0b4450" stroke-width="3"/>
+<text x="822" y="205">Gauge</text>
+<path d="M840 238 l16 12 -16 12z M872 238 l-16 12 16 12z" fill="#fff"/><text x="830" y="285">Flow control valve</text>
+<path d="M800 150 H860 V110" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="4 4"/><rect x="848" y="90" width="24" height="22" fill="#ff6a3d"/>
+<text x="880" y="100">Relief valve</text><text x="880" y="117" id="f_rel" class="v"></text>
+<text x="890" y="238" class="t">Brine</text><text x="880" y="310" id="f_conc" class="v"></text><text x="880" y="326" id="f_ctds"></text>
+</svg></div>
+<div class="fnote">
+<div><b>Why a plunger pump</b>A positive-displacement pump delivers the same flow even as the membrane needs more pressure with age, so the permeate rate stays steady.</div>
+<div><b>Why one element</b>At 250 GPD and a 10 GFD design flux, the math calls for 0.86 elements. One element runs at 8.62 GFD, which is low and gentle on fouling.</div>
+<div><b>Why 316 stainless</b>Brine at about 14,000 mg/L and 340 psi corrodes ordinary steel and brass, so all wetted high-pressure parts are 316 stainless.</div>
+</div></div>
+</div></section>
+
+<style>
+#calc{background:var(--card);border-block:1px solid var(--line)}
+.calc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:28px}
+.ctl{display:grid;gap:16px;align-content:start}
+.ctl label{display:grid;gap:4px;font-size:15px;font-weight:500}
+.ctl label span{display:flex;justify-content:space-between;gap:8px}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--ok);font-weight:600}
+.ctl input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.ctl select{font-size:16px;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.sw{display:flex!important;grid-template-columns:none;align-items:center;gap:10px!important;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--acc)}
+.rbtn{justify-self:start;background:var(--sea);color:#fff;border:0;border-radius:8px;padding:10px 16px;min-height:44px;cursor:pointer}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.big{background:var(--sea);color:var(--salt);border-radius:12px;padding:16px 18px}
+.big b{display:block;font:800 clamp(30px,4vw,44px)/1 Archivo;font-variant-numeric:tabular-nums}
+.big span{font-size:14px;color:#b6d6dc}
+.big.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.big.alt span{color:var(--mute)}
+.checks{margin-top:16px;display:grid;gap:6px}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;padding:8px 10px;border-radius:8px;background:var(--bg)}
+.chk i{font-style:normal;font-weight:800;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--ok);font-size:13px}
+.chk.bad{outline:2px solid var(--acc)}.chk.bad i{background:var(--acc)}
+.chk em{font-style:normal;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.cnote{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="calc"><div class="wrap">
+<h2>Try the design yourself</h2>
+<p class="lede">This runs the same hand-calculation method as the design report (Zaidi &amp; Saleem, 2022, with DuPont FilmTec data). Move a slider to see which limit breaks first.</p>
+<div class="calc">
+<div class="ctl">
+<label class="sw"><input type="checkbox" id="env" checked> Design envelope: worst case of 70–84 °F</label>
+<label>
+<span>Feed temperature <output id="o_t"></output></span>
+<input type="range" id="t" min="60" max="95" step="1" value="84" disabled></label>
+<label><span>Recovery <output id="o_r"></output></span>
+<input type="range" id="r" min="5" max="30" step="0.5" value="15"></label>
+<label><span>Permeate demand <output id="o_q"></output></span>
+<input type="range" id="q" min="100" max="800" step="10" value="250"></label>
+<label><span>Feed salinity <output id="o_c"></output></span>
+<input type="range" id="c" min="3000" max="20000" step="5" value="12195"></label>
+<label><span>Aging allowance (productivity loss) <output id="o_a"></output></span>
+<input type="range" id="a" min="0" max="25" step="1" value="15"></label>
+<label><span>Years in service (salt passage +10%/yr) <output id="o_y"></output></span>
+<input type="range" id="y" min="0" max="10" step="0.5" value="0"></label>
+<label>Membrane salt rejection rating
+<select id="rej"><option value="99.7">99.7% (current data sheet)</option><option value="99.4">99.4% (older rating)</option></select></label>
+<button class="rbtn" id="rst">Reset to design point</button>
+</div>
+<div>
+<div class="res">
+<div class="big"><b id="r_p"></b><span>required feed pressure</span></div>
+<div class="big"><b id="r_tds"></b><span>permeate TDS (warmest case)</span></div>
+<div class="big alt"><b id="r_qf"></b><span>feed flow</span></div>
+<div class="big alt"><b id="r_qc"></b><span>concentrate flow</span></div>
+</div>
+<div class="checks" id="checks"></div>
+<p class="cnote" id="cnote"></p>
+</div>
+</div>
+</div></section>
+
+<style>
+.steps{display:grid;gap:8px}
+.steps details{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.steps summary{cursor:pointer;padding:14px 16px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;list-style:none;min-height:44px}
+.steps summary::-webkit-details-marker{display:none}
+.steps summary b{font:800 22px Archivo;color:var(--ok)}
+.steps summary h3{font-size:18px}
+.steps summary span{font-size:14px;color:var(--mute);text-align:right}
+.steps details[open] summary{border-bottom:1px solid var(--line)}
+.steps .body{padding:14px 16px 16px 68px}
+.steps .body p{font-size:15px}
+.steps .eq{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--bg);padding:8px 10px;border-radius:6px;display:block;margin:6px 0 10px;overflow-x:auto;white-space:pre}
+.steps .tm b{color:var(--mute)}
+@media(max-width:600px){.steps .body{padding-left:16px}.steps summary span{display:none}}
+</style>
+<section id="steps"><div class="wrap">
+<h2>Ten design steps, each one checked</h2>
+<p class="lede">The design follows the membrane-system procedure in Zaidi &amp; Saleem (2022). Open any step for its key calculation.</p>
+<div class="steps" id="steplist"></div>
+</div></section>
+
+<style>
+#drawings{background:var(--card);border-block:1px solid var(--line)}
+.media{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.media figure{margin:0}
+.media img,.media video{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.media figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.media .wide{grid-column:1/-1}
+@media(max-width:760px){.media{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="drawings"><div class="wrap">
+<h2>Drawings and assembly</h2>
+<p class="lede">The D-size assembly drawing (sheet 1) and the BOM sheet with build notes (sheet 2), plus the exploded-view animation from SolidWorks.</p>
+<div class="media">
+<figure class="wide"><video src="explode.mp4" poster="poster.jpg" controls muted playsinline preload="metadata"></video><figcaption>Exploded-view animation of the final assembly.</figcaption></figure>
+<figure><a href="dwg-1.jpg"><img src="dwg-1.jpg" alt="Assembly drawing sheet 1: isometric, front and side views with detail views of the end caps, overall length 60.50 inches" loading="lazy"></a><figcaption>Sheet 1: assembly views, 60.50 in overall, details A and B at 1:2.</figcaption></figure>
+<figure><a href="dwg-2.jpg"><img src="dwg-2.jpg" alt="Assembly drawing sheet 2: ballooned views with a 20-item bill of materials and build notes" loading="lazy"></a><figcaption>Sheet 2: ballooned BOM and notes (relief valve setting, leak test at 150 psig, thread sealing).</figcaption></figure>
+</div>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:700;font-variant-numeric:tabular-nums}
+tr.hl td{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:color-mix(in srgb,var(--ok) 8%,transparent)}
+</style>
+<section id="bom"><div class="wrap">
+<h2>Bill of materials</h2>
+<p class="lede">20 line items. Click a row to find that part in the 3D model.</p>
+<table class="stack"><thead><tr><th>Item</th><th>Part number</th><th>Description</th><th>Qty</th></tr></thead><tbody id="bomt"></tbody></table>
+</div></section>
+
+<style>
+#limits{background:var(--sea);color:var(--salt)}
+#limits .lede{color:#b6d6dc}
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lim div{border-top:2px solid #ffffff2e;padding-top:10px}
+.lim b{font-family:Archivo;font-size:18px;display:block;margin-bottom:4px}
+.lim span{font-size:15px;color:#d5e6ea}
+footer{background:var(--sea);color:#9fc6ce;font-size:13px;padding:24px 0 36px;border-top:1px solid #ffffff1a}
+@media(max-width:760px){.lim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="limits"><div class="wrap">
+<h2>What this design does not cover yet</h2>
+<p class="lede">The report states its own boundaries. These are the next steps to take it from a sized RO unit to a full drinking-water system.</p>
+<div class="lim">
+<div><b>Pretreatment and disinfection</b><span>The RO unit runs from pump suction to its outlets. Site 8 water also carried E. coli, so the permeate meets salinity targets but isn't claimed safe to drink as delivered.</span></div>
+<div><b>Unmeasured feed properties</b><span>Site 8 has no measured SDI, alkalinity, silica, iron, manganese, barium or strontium, so scaling and fouling can't be fully checked.</span></div>
+<div><b>Manufacturer software check</b><span>The manual method leaves out concentration polarization. Running the design in DuPont's design software is the procedure's final step.</span></div>
+<div><b>Salinity targets only</b><span>The EPA secondary standards used are non-enforceable guidelines. Primary drinking-water compliance wasn't assessed.</span></div>
+</div>
+</div></section>
+<footer><div class="wrap"><a href="../" style="color:#fff">← All projects · Eligio Montalvo</a><br><br>Team Desal Pals · Texas A&amp;M University–Kingsville senior design, 2026. CAD in SolidWorks Education Edition. Main references: Zaidi &amp; Saleem (2022), <i>Reverse Osmosis Systems: Design, Optimization and Troubleshooting Guide</i>; DuPont FilmTec SW30 data sheet and technical manual; Tomaszewski &amp; Lovelace (2007), USGS Circular 1306.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- data ---------- */
+const IONS=[['Chloride',6730],['Sodium',3820],['Sulfate',891],['Magnesium',441],['Potassium',148],['Calcium',140],['Bromide',25.3]];
+$('ions').innerHTML=IONS.map(([n,v])=>`<div class="ion"><span>${n}</span><i style="width:${Math.max(0.6,v/6730*100)}%"></i><em>${v.toLocaleString()}</em></div>`).join('');
+
+const BOM=[
+[1,'12082989','DuPont FilmTec SW30-2540 RO membrane',1,'Seawater-grade spiral-wound polyamide element, 2.5 × 40 in, 29 ft² active area, 99.7% stabilized rejection.','me'],
+[2,'208423','AXEON FRP-2540-1000E pressure vessel',1,'Fiberglass vessel rated 1,000 psi. Modeled as representative geometry.','me'],
+[3,'8993K213','304 stainless 90° angle, 1 × 1 × 1/8 in, cut to 60.00 in',4,'Long frame rails. All frame members are welded.','me'],
+[4,'8993K131','304 stainless 90° angle, 12 in',8,'Frame cross members.','me'],
+[5,'6915N11','316/316L stainless U-channel, 2 × 1 in, 12 in',2,'Saddles that carry the vessel clamps.','me'],
+[6,'3116T39','Adjustable pipe standoff clamp, 304 stainless',2,'Holds the vessel on the U-channel saddles.','me'],
+[7,'208423A','AXEON end cap assembly',2,'NPT end cap with retaining-ring segments and EPDM head and permeate seals. Feed end and concentrate end.','me'],
+[8,'1XP125.031','CAT Pumps direct-drive plunger pump',1,'High-pressure positive-displacement pump. Selected by a teammate; I recommended positive displacement for constant flow.','team'],
+[9,'4452K142','316 stainless plug, 1/4 NPT',1,'Plugs the unused port on the feed-end cap.','me'],
+[10,'4822T235','Straight adapter, 3/8 NPT × 3/8 BSPT, 316 SS',1,'Pump discharge adapter from BSPT to NPT.','me'],
+[11,'48805K935','90° reducing adapter, 3/8 F × 1/4 M NPT, 316 SS',1,'Turns the pump discharge toward the hose.','me'],
+[12,'3795K137','Vibration- and corrosion-resistant pressure gauge',1,'Reads pump discharge (feed) pressure.','me'],
+[13,'51205K346','Bushing adapter, 3/8 M × 1/4 F NPTF, 316 SS',1,'Connects the feed gauge.','me'],
+[14,'5301T21','Flexible 316 stainless hose, 1/4 NPT',1,'Feed line from pump to vessel; isolates pump vibration.','me'],
+[15,'51205K589','Straight connector, 1/4 NPTF male, 2 in, 316 SS',3,'Concentrate-end connectors.','me'],
+[16,'51205K173','Cross connector, 1/4 NPTF female, 316 SS',1,'Concentrate manifold: gauge, relief valve and control valve branch from it.','me'],
+[17,'3795K515','Pressure gauge, 2-1/2 in dial, 1/4 NPT back',1,'Reads concentrate pressure; with item 12 it shows the drop across the membrane.','me'],
+[18,'7833K96','High-pressure precision flow-adjustment valve',1,'Throttles the brine to set system pressure and recovery.','me'],
+[19,'51205K317','Reducing adapter, 1/2 F × 1/4 M NPTF, 316 SS',1,'Mates the relief valve to the cross.','me'],
+[20,'5027K52','316 stainless inline pressure-relief valve, 1/2 NPT',1,'Protects the membrane and piping from over-pressure.','me']];
+$('bomt').innerHTML=BOM.map(b=>`<tr data-i="${b[0]}"><td>${b[0]}</td><td>${esc(b[1])}</td><td>${esc(b[2])}</td><td>${b[3]}</td></tr>`).join('');
+
+function itemOf(n){
+ const r=[['Dupont',1],['Crude',2],['8993K201',3],['8993K133',4],['6915N11',5],['3116T39',6],['RET_RING',7],['END_CAP',7],['SHCS',7],['ORING',7],['1XP150',8],['4452K142',9],['4822T235',10],['48805K935',11],['3795K137',12],['51205K346',13],['HoseEnd',14],['51205K589',15],['51205K173',16],['3795K515',17],['7833K96',18],['51205K317',19],['5027K52',20]];
+ for(const [k,i] of r) if(n.includes(k)) return i; return 0;
+}
+
+/* ---------- design steps ---------- */
+const STEPS=[
+['Design basis','250 GPD at ≤ 300 ppm','Feed is Site 8 well water at 12,195 mg/L, 70–84 °F, single pass. Targets are 300 ppm TDS, 150 ppm chloride and 90 ppm sodium, the conservative end of the ranges in Zaidi & Saleem.','Rejection needed: R = (1 − Cp/Cf) × 100 = (1 − 300/12,195) × 100 = 97.5%'],
+['Feed osmotic pressure','138.7–142.4 psi','The Van ’t Hoff equation, summing the molar concentrations of all seven measured ions (0.391 mol/L). This is the floor the pump must beat.','π = ΣC · R · T = 0.3910 × 0.08206 × 302.04 K = 9.69 atm = 142.4 psi (84 °F)'],
+['Flow configuration','once-through, 15%','Once-through flow avoids the higher energy, bigger pump and worse permeate of concentrate recirculation. 15% recovery sits in the 10–15% typical range for one small element.','Qf = Qp / r = 0.1736 / 0.15 = 1.157 gpm    Qc = 1.157 − 0.174 = 0.98 gpm'],
+['Element type and size','SW30-2540','A 4-inch element needs at least 3 gpm of concentrate, and this design only has 0.98 gpm. A 2.5-inch element needs 0.7 gpm, so the 2540 size fits. Seawater chemistry calls for a seawater element.','Concentrate 0.98 gpm ≥ 0.7 gpm (2.5 in) ✓    ≥ 3 gpm (4 in) ✗'],
+['Design flux','10 GFD guideline','Recommended average flux for this water source from Zaidi & Saleem Table 7.4. A low flux keeps fouling risk down.','f = 10 GFD (high-salinity well water: 8–12 GFD)'],
+['Element count','1 element','The element count comes out under one, so no array or staging is needed.','NE = Qp / (f · SE) = 250 / (10 × 29) = 0.86 → 1 element, actual flux 8.62 GFD'],
+['Recovery and flow limits','all pass','Single-element recovery, feed flow and concentrate flow checked against the per-element limits.','15% ≤ 20% max    1.157 ≤ 6 gpm max feed    0.98 ≥ 0.7 gpm min concentrate'],
+['Feed pressure and quality','340.5 psi, 125 mg/L','Permeability comes from the DuPont test point. Pressure stacks the cold-water NDP with a 15% aging allowance, the warm-water osmotic pressure, permeate back pressure and half the allowed pressure drop. The relief valve is set 10% above operating pressure.','A = 24.14 GFD / 384 psi    NDP(77 °F) = 139.27 psi\nNDP(70 °F) = 139.27 × 1.144 = 159.33 → aged ÷ 0.85 = 187.45 psi\nPf = 187.45 + 142.4 + 3.11 + 7.5 = 340.46 psi\nCp = 13,271 × 0.003 × 2.80 × 1.121 = 125 mg/L'],
+['Scaling checks and feed spec','inlet conditions','Defines what the feed must meet at the RO inlet for the numbers to hold: SDI below 5 (ideally 3), turbidity below 1 NTU, free chlorine below 0.02 ppm, iron and manganese below 0.05 ppm, a negative S&DSI and calcium sulfate below 80% of saturation.','Chloride reaches the 150 ppm limit after about 8.1 years at +10%/yr salt passage, which is past the 3–5 year membrane life.'],
+['High-pressure pump','teammate','A teammate sized and selected the pump. My recommendation was a positive-displacement plunger pump for constant flow against changing membrane pressure. The CAT direct-drive plunger pump was chosen.','']];
+$('steplist').innerHTML=STEPS.map((s,i)=>`<details${i==7?' open':''}${i==9?' class="tm"':''}><summary><b>${i+1}</b><h3>${esc(s[0])}</h3><span>${esc(s[1])}</span></summary><div class="body"><p>${esc(s[2])}</p>${s[3]?`<code class="eq">${esc(s[3])}</code>`:''}</div></details>`).join('');
+
+/* ---------- calculator ---------- */
+const AREA=29, AS=8.6206897/139.27, TESTJ=700/29, MOL0=0.3910, C0=12195;
+const F=t=>(t-32)*5/9;
+function tcf(tc){ // cold >1 convention used in the report
+ if(tc>=21&&tc<=29) return 0.0011444*tc*tc-0.089394*tc+2.52114;
+ const K=tc<=25?3020:2640; return Math.exp(K*(1/(273+tc)-1/298));
+}
+const osm=(c,tf)=>MOL0*(c/C0)*0.08206*(F(tf)+273.15)*14.696;
+const fmt=(v,d=0)=>v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+const DEF={t:84,r:15,q:250,c:12195,a:15,y:0,rej:'99.7',env:true};
+function calc(){
+ const env=$('env').checked; $('t').disabled=env;
+ const t=+$('t').value, r=+$('r').value/100, q=+$('q').value, c=+$('c').value, a=+$('a').value/100, y=+$('y').value, R=+$('rej').value;
+ $('o_t').textContent=env?'70–84 °F':t+' °F'; $('o_r').textContent=fmt(r*100,1)+'%'; $('o_q').textContent=q+' GPD';
+ $('o_c').textContent=fmt(c)+' mg/L'; $('o_a').textContent=fmt(a*100)+'%'; $('o_y').textContent=y+' yr';
+ const qp=q/1440, qf=qp/r, qc=qf-qp, cf=1/(1-r), cc=c*cf, cavg=0.5*c*(1+cf);
+ const n=Math.max(1,Math.ceil(q/(10*AREA))), J=q/(n*AREA), ndp25=J/AS;
+ const tCold=env?70:t, tWarm=env?84:t;
+ const ndp=ndp25*tcf(F(tCold))/(1-a), pi=osm(c,tWarm), P=ndp+pi+3.11+7.5;
+ const cp=cavg*(1-R/100)*(TESTJ/J)/tcf(F(tWarm))*Math.pow(1.10,y);
+ const cl=cp*0.552, na=cp*0.313, piC=osm(cc,tWarm);
+ $('r_p').textContent=fmt(P,1)+' psi'; $('r_tds').textContent=fmt(cp)+' mg/L';
+ $('r_qf').textContent=fmt(qf,3)+' gpm'; $('r_qc').textContent=fmt(qc,2)+' gpm';
+ const ck=[
+  ['Elements needed at 10 GFD',n==1,n+(n==1?' element':' elements — array needed')],
+  ['Flux in 8–12 GFD range',J>=8&&J<=12,fmt(J,2)+' GFD'],
+  ['Element recovery ≤ 20%',r<=0.20,fmt(r*100,1)+'%'],
+  ['Feed flow ≤ 6 gpm',qf<=6,fmt(qf,2)+' gpm'],
+  ['Concentrate ≥ 0.7 gpm',qc>=0.7,fmt(qc,2)+' gpm'],
+  ['Feed pressure ≤ 400 psig system rating',P<=400,fmt(P)+' psi'],
+  ['Permeate TDS ≤ 300 ppm',cp<=300,fmt(cp)+' mg/L'],
+  ['Chloride ≤ 150 ppm',cl<=150,fmt(cl)+' mg/L'],
+  ['Sodium ≤ 90 ppm',na<=90,fmt(na)+' mg/L']];
+ $('checks').innerHTML=ck.map(([l,ok,v])=>`<div class="chk${ok?'':' bad'}"><i>${ok?'✓':'!'}</i><span>${esc(l)}</span><em>${esc(v)}</em></div>`).join('');
+ const bad=ck.filter(c=>!c[1]).length;
+ $('cnote').textContent=(bad?bad+' limit'+(bad>1?'s':'')+' broken. ':'All limits met. ')+`Concentrate leaves at ${fmt(cc)} mg/L (osmotic ${fmt(piC)} psi). Relief valve at 1.1 × operating = ${fmt(P*1.1)} psi. Sodium and chloride are split by their share of the feed (31.3% and 55.2%).`;
+ $('f_feed').textContent=fmt(qf,2)+' gpm'; $('f_tds').textContent=fmt(c)+' mg/L';
+ $('f_p').textContent=fmt(P)+' psi'; $('f_perm').textContent=q+' GPD'; $('f_ptds').textContent=fmt(cp)+' mg/L';
+ $('f_conc').textContent=fmt(qc,2)+' gpm'; $('f_ctds').textContent=fmt(cc)+' mg/L'; $('f_rel').textContent='set ≈ '+fmt(P*1.1)+' psi';
+}
+['env','t','r','q','c','a','y','rej'].forEach(k=>$(k).addEventListener('input',calc));
+$('rst').addEventListener('click',()=>{for(const k of ['t','r','q','c','a','y','rej'])$(k).value=DEF[k];$('env').checked=true;calc();});
+calc();
+
+/* ---------- 3D viewer ---------- */
+const box=$('viewer');
+function loadParts(ld,parts,onLoad,onProg,onErr){
+ const total=parts.length;let done=0;
+ Promise.all(parts.map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer();}).then(b=>{done++;onProg({loaded:done,total});return b;})))
+ .then(bs=>{const n=bs.reduce((a,b)=>a+b.byteLength,0),out=new Uint8Array(n);let o=0;bs.forEach(b=>{out.set(new Uint8Array(b),o);o+=b.byteLength;});ld.parse(out.buffer,'',onLoad,onErr);})
+ .catch(onErr);
+}
+
+if(window.THREE&&THREE.GLTFLoader){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.85;
+ box.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(35,1,0.01,50);
+ const home=new THREE.Vector3(2.35,1.2,1.85);
+ cam.position.copy(home);
+ const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ ctl.enableDamping=true; ctl.target.set(0,-0.1,0); ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches; ctl.autoRotateSpeed=0.7; ctl.minDistance=0.4; ctl.maxDistance=5;
+ $('spin').setAttribute('aria-pressed',ctl.autoRotate);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x335566,0.5));
+ const dl=new THREE.DirectionalLight(0xffffff,1.2); dl.position.set(2,3,2); scene.add(dl);
+ const M=(c,m,r,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:m,roughness:r},o));
+ const mat={steel:M(0x9aa4ab,0.9,0.3,{envMapIntensity:0.7}),frame:M(0x8e979d,0.85,0.4,{envMapIntensity:0.6}),vessel:M(0xd9d2c2,0.05,0.5,{transparent:true,envMapIntensity:0.5}),mem:M(0xe2a93a,0.05,0.55,{envMapIntensity:0.5}),pump:M(0x1f4f9a,0.35,0.45,{envMapIntensity:0.6}),dark:M(0x2b3034,0.2,0.6),rubber:M(0x111111,0,0.9),gauge:M(0xdfe4e6,0.6,0.3)};
+ const cluster=(i,c)=>i==1?'mem':i==2?'ves':i==3||i==4?'frame':i==5||i==6?'sup':i==7?(c.z>0?'capF':'capC'):i==9?'capF':i==8?'pump':i>=10&&i<=14?'pfit':'conc';
+ const BASE={mem:[0,.38,0,0],ves:[0,0,0,0],frame:[0,0,0,0],sup:[0,-.2,0,0],capF:[0,.38,.24,1.8],capC:[0,.38,-.24,1.8],pump:[0,0,.34,0],pfit:[0,.3,.3,1.8],conc:[0,.24,-.42,2.4]};
+ const parts=[]; let picked=0;
+ const ld=new THREE.GLTFLoader();
+ loadParts(ld,['ro-part1.bin','ro-part2.bin','ro-part3.bin'],g=>{
+  $('load').remove();
+  const root=g.scene; scene.add(root);
+  const cc={};
+  root.traverse(o=>{if(!o.isMesh)return;
+   const name=(o.name||'').split('|')[1]||o.name; const it=itemOf(name);
+   o.geometry.computeBoundingBox(); const c=new THREE.Vector3(); o.geometry.boundingBox.getCenter(c); c.applyMatrix4(o.matrixWorld);
+   const k=cluster(it,c);
+   let m=mat.steel;
+   if(it==1)m=mat.mem;else if(it==2)m=mat.vessel;else if(it==3||it==4)m=mat.frame;else if(it==8)m=mat.pump;else if(it==12||it==17)m=mat.gauge;
+   else if(/ORING/.test(name))m=mat.rubber;else if(/END_CAP/.test(name))m=mat.dark;
+   o.material=m.clone(); o.userData={it,k,c,base:o.position.clone(),m0:o.material};
+   (cc[k]=cc[k]||[]).push(c); parts.push(o);
+  });
+  const cen={}; for(const k in cc){const v=new THREE.Vector3();cc[k].forEach(p=>v.add(p));cen[k]=v.divideScalar(cc[k].length);}
+  parts.forEach(o=>{const b=BASE[o.userData.k];const d=o.userData.c.clone().sub(cen[o.userData.k]).multiplyScalar(b[3]);o.userData.off=new THREE.Vector3(b[0],b[1],b[2]).add(d);});
+  explode();
+ },e=>{if(e.total)$('lp').textContent=Math.round(e.loaded/e.total*100)+'%';else $('lp').textContent=(e.loaded/1048576).toFixed(1)+' MB';},
+ ()=>{$('load').textContent='The 3D model could not load here. The video and drawings below show the assembly.';});
+ function explode(){const t=+$('ex').value;const e=t*t*(3-2*t);parts.forEach(o=>o.position.copy(o.userData.base).addScaledVector(o.userData.off,e));}
+ $('ex').addEventListener('input',explode);
+ $('xray').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!='true';e.currentTarget.setAttribute('aria-pressed',on);parts.forEach(o=>{if(o.userData.it==2){o.material.opacity=on?0.16:1;o.material.depthWrite=!on;}});});
+ $('spin').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate);});
+ $('reset').addEventListener('click',()=>{cam.position.copy(home);ctl.target.set(0,-0.1,0);$('ex').value=0;explode();pick(0);});
+ function pick(i){
+  picked=i;
+  parts.forEach(o=>{const on=o.userData.it==i&&i;if(!o.userData.col)o.userData.col=o.material.color.getHex();o.material.color.setHex(on?0xff6a3d:o.userData.col);o.material.emissive.setHex(on?0x8a2a10:0);});
+  document.querySelectorAll('#bomt tr').forEach(r=>r.classList.toggle('hl',+r.dataset.i==i));
+  const p=$('pinfo'); if(!i){p.hidden=true;return;}
+  const b=BOM.find(x=>x[0]==i);
+  p.hidden=false;
+  p.innerHTML=`<div class="k">BOM item ${b[0]} · ${esc(b[1])} · qty ${b[3]}</div><h3>${esc(b[2])}</h3><div>${esc(b[4])}</div><span class="own${b[5]=='team'?' tm':''}">${b[5]=='team'?'Teammate selection':'My design scope'}</span>`;
+ }
+ const ray=new THREE.Raycaster(), ptr=new THREE.Vector2(); let down=null;
+ const hit=e=>{const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);
+  const h=ray.intersectObjects(parts,false).find(x=>!(x.object.userData.it==2&&$('xray').getAttribute('aria-pressed')=='true'));return h?h.object.userData.it:0;};
+ renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ renderer.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const i=hit(e);pick(i==picked?0:i);if(i)ctl.autoRotate=false,$('spin').setAttribute('aria-pressed','false');}down=null;});
+ document.querySelectorAll('#bomt tr').forEach(r=>r.addEventListener('click',()=>{pick(+r.dataset.i);ctl.autoRotate=false;$('spin').setAttribute('aria-pressed','false');box.scrollIntoView({behavior:'smooth',block:'center'});}));
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+ const ro=new ResizeObserver(size); ro.observe(box); size();
+ let vis=true; const io=new IntersectionObserver(es=>vis=es[0].isIntersecting); io.observe(box);
+ renderer.setAnimationLoop(()=>{if(!vis)return;ctl.update();renderer.render(scene,cam);});
+}else{$('load').textContent='3D viewer unavailable. The video and drawings below show the assembly.';}
+}
+</script>
+</body>
+</html>
