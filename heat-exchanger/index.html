@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concentric-pipe heat exchanger · Eligio Montalvo</title>
+<meta name="claude:search" content="Engineering portfolio project page for a concentric double-pipe heat exchanger test rig with hot and cold water loops. Visitors drag across an interactive map of hot and cold flow rates to see cold-outlet temperature, effectiveness and heat duty from the effectiveness-NTU model, and view the schematic, SolidWorks assembly, cost breakdown and test plan. Includes a rotatable 3D CAD model with click-to-identify parts. Teal, copper, hot-red and cold-blue look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f6,#0d1315);--card:light-dark(#fff,#151d20);--ink:light-dark(#0f1c20,#e6edef);--mute:light-dark(#53656b,#94a7ad);--line:light-dark(#d9e1e4,#263236);--sea:#0b4450;--sea2:#0f5a69;--salt:#f4f8f9;--acc:#ff6a3d;--hot:#e4572e;--cold:#2e86c1;--cu:#c27a4a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.lede{color:var(--mute);font-size:17px;max-width:62ch;margin-bottom:28px}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:var(--sea);color:var(--salt);border-bottom:1px solid #ffffff1a}
+nav .wrap{display:flex;gap:20px;align-items:center;height:56px}
+nav .me{color:#fff;font:700 16px Archivo;text-decoration:none;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{color:#cfe3e7;text-decoration:none;font-size:14px;padding:8px 10px;border-radius:6px;white-space:nowrap}
+nav .scroll a:hover{background:#ffffff14;color:#fff}
+@media(max-width:900px){nav{position:static}}
+.hero{background:radial-gradient(120% 90% at 75% 40%,var(--sea2),var(--sea) 60%);color:var(--salt);padding:40px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px;align-items:start}
+.hero h1{font-size:clamp(34px,4.6vw,52px);margin:8px 0 16px}
+.hero .tag{color:#9fd3dc;font-size:15px;font-weight:600}
+.hero p{color:#d5e6ea;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin-top:22px}
+.figs div{border-top:1px solid #ffffff2e;padding-top:8px}
+.figs b{display:block;font:700 clamp(22px,2.6vw,30px)/1.1 Archivo}
+.figs span{font-size:13px;color:#a9cbd2}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav><div class="wrap"><a class="me" href="../">Eligio Montalvo</a><div class="scroll">
+<a href="#map">Operating map</a><a href="#role">My role</a><a href="#build">The rig</a><a href="#cost">Cost</a><a href="#test">Test plan</a><a href="#next">Next iteration</a></div></div></nav>
+
+<style>
+.lab{background:#f4f8f9;color:#0f1c20;border-radius:14px;padding:16px;box-shadow:0 18px 40px #0004}
+.lab h3{font-size:16px;margin-bottom:2px}
+.lab .sub{font-size:13px;color:#53656b;margin-bottom:10px}
+.mapbox{display:grid;grid-template-columns:28px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 26px;gap:4px}
+.ylab{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:#2e86c1;font-weight:600;text-align:center}
+.xlab{grid-column:2;font-size:13px;color:#e4572e;font-weight:600;text-align:center}
+#hm{width:100%;aspect-ratio:16/9;display:block;border-radius:8px;cursor:crosshair;touch-action:none}
+.leg{display:flex;align-items:center;gap:8px;font-size:12px;color:#53656b;margin:8px 0 4px 32px;flex-wrap:wrap}
+.leg i{display:block;width:140px;height:10px;border-radius:5px;background:linear-gradient(90deg,#1e6eaa,#78bee6 15%,#f6f0de 31%,#f5aa78 46%,#c83c1e)}
+.leg u{text-decoration:none;border:2px solid #0f1c20;padding:0 6px;border-radius:4px}
+.sl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.sl label{font-size:14px;font-weight:600;display:grid;gap:2px}
+.sl label span{display:flex;justify-content:space-between}
+.sl output{font-variant-numeric:tabular-nums}
+.sl input{width:100%;height:28px}
+#qh{accent-color:var(--hot)}#qc{accent-color:var(--cold)}
+.out{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.out div{background:#fff;border:1px solid #d9e1e4;border-radius:8px;padding:8px 10px}
+.out b{display:block;font:800 22px/1.1 Archivo;font-variant-numeric:tabular-nums}
+.out span{font-size:12px;color:#53656b}
+.out .tc b{color:var(--cold)}.out .th b{color:var(--hot)}
+.flag{margin-top:10px;font-size:13px;display:grid;gap:4px}
+.flag div{padding:6px 10px;border-radius:6px;background:#e7f2f4}
+.flag .w{background:#ffe6dc}
+@media(max-width:560px){.out{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<header class="hero" id="map"><div class="wrap">
+<div>
+<div class="tag">Heat transfer lab · Texas A&amp;M University–Kingsville · Fall 2026</div>
+<h1>Concentric-pipe heat exchanger test rig</h1>
+<p>A 2 m copper double-pipe exchanger with its own hot and cold water loops, built to measure heat transfer, effectiveness and pressure drop. I led the team and owned the system schematic, the SolidWorks assembly and drawing, and the test plan.</p>
+<div class="figs">
+<div><b>80 → 15 °C</b><span>hot and cold inlet temperatures</span></div>
+<div><b>25–45 °C</b><span>target cold-water outlet</span></div>
+<div><b>270–1,674 W</b><span>predicted heat duty across the flow range</span></div>
+<div><b>$11,600</b><span>full rig, 32 BOM lines</span></div>
+</div>
+</div>
+<div class="lab">
+<h3>Which flow rates hit the target?</h3>
+<div class="sub">Cold-water outlet temperature from the team's effectiveness-NTU model. Drag across the map or use the sliders.</div>
+<div class="mapbox"><div class="ylab">Cold flow, L/min (0.1–2)</div><canvas id="hm" aria-label="Map of cold outlet temperature over hot and cold flow rates"></canvas><div class="xlab">Hot flow, L/min (0.1–3)</div></div>
+<div class="leg"><span>15 °C</span><i></i><span>80 °C</span><u>bright band = 25–45 °C target</u></div>
+<div class="sl">
+<label><span>Hot flow <output id="o_h"></output></span><input type="range" id="qh" min="0.1" max="3" step="0.05" value="1"></label>
+<label><span>Cold flow <output id="o_c"></output></span><input type="range" id="qc" min="0.1" max="2" step="0.05" value="0.5"></label>
+</div>
+<div class="out">
+<div class="tc"><b id="r_tco"></b><span>cold out</span></div>
+<div class="th"><b id="r_tho"></b><span>hot out</span></div>
+<div><b id="r_q"></b><span>heat duty</span></div>
+<div><b id="r_e"></b><span>effectiveness</span></div>
+</div>
+<div class="flag" id="flags"></div>
+</div>
+</div></header>
+
+<style>
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.role ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.role li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.role li b{display:block;font-family:Archivo;font-size:17px}
+.role li span{color:var(--mute);font-size:15px}
+.role h3{font-size:15px;color:var(--mute);font-family:Inter;font-weight:600;margin-bottom:10px}
+.role .team li{background:transparent}
+@media(max-width:760px){.role{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="role"><div class="wrap">
+<h2>Team lead, and what I built</h2>
+<p class="lede">A six-person lab team. I led it and owned three of the report's sections; teammates owned the rest.</p>
+<div class="role">
+<div><h3>My work</h3><ul>
+<li><b>Team leadership</b><span>Coordinated six people across the analysis, sourcing, purchasing and writing.</span></li>
+<li><b>System schematic</b><span>Laid out both loops: reservoirs, pumps, chiller and heater, valves, and where every temperature, pressure and flow sensor sits.</span></li>
+<li><b>SolidWorks assembly and drawing</b><span>Modeled the full rig from vendor CAD, including the concentric section's tee-and-reducer end seals, and produced the ballooned assembly drawing.</span></li>
+<li><b>Assembly and test plan</b><span>Inspection, soldering, a 10-minute leak test at 20% over working pressure, then steady-state data collection.</span></li>
+</ul></div>
+<div class="team"><h3>Teammates' work</h3><ul>
+<li><b>EES performance model</b><span>Heat transfer coefficients, effectiveness-NTU and uncertainty. The map above reruns this model.</span></li>
+<li><b>Component selection and BOM</b><span>Parts, vendors and costs.</span></li>
+<li><b>Purchase plan, requirements and abstract</b><span>Procurement phases, limits and objectives.</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+#build{background:var(--card);border-block:1px solid var(--line)}
+.bd{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:28px;align-items:start}
+.bd figure{margin:0}
+.bd img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.viewer{position:relative;height:min(62vh,540px);min-height:360px;border-radius:12px;background:radial-gradient(circle at 50% 40%,#1d6f80,#0a3a44 78%);overflow:hidden;touch-action:none}
+.viewer canvas{display:block;width:100%;height:100%;cursor:grab}
+.vbar{position:absolute;left:12px;bottom:12px;display:flex;gap:8px}
+.vbtn{background:#06262ecc;color:#fff;border:1px solid #ffffff33;border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.vbtn[aria-pressed=true]{background:var(--acc);border-color:var(--acc)}
+.pinfo{position:absolute;top:12px;left:12px;max-width:min(300px,calc(100% - 24px));background:#f4f8f9f2;color:#0f1c20;border-radius:10px;padding:12px 14px;font-size:14px;box-shadow:0 6px 24px #0004}
+.pinfo h3{font-size:16px;margin-bottom:4px}
+.pinfo .k{color:#53656b;font-size:13px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfe3e7;font-size:15px;text-align:center;padding:20px}
+.hint{position:absolute;top:12px;right:12px;font-size:12px;color:#bfe0e6}
+.bd figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.how{display:grid;gap:12px}
+.how div{border-left:4px solid var(--cu);padding:2px 0 2px 14px}
+.how b{font-family:Archivo;font-size:17px;display:block}
+.how span{font-size:15px;color:var(--mute)}
+.how .h{border-color:var(--hot)}.how .c{border-color:var(--cold)}
+.sec{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.sec svg{width:100%;height:auto;display:block}
+.sec svg text{font:13px Inter,sans-serif;fill:var(--ink)}
+@media(max-width:860px){.bd,.sec{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="build"><div class="wrap">
+<h2>Two closed loops around one copper tube-in-tube</h2>
+<p class="lede">Hot water runs from an 80 °C heated reservoir through the annulus. Cold water runs from a 15 °C chilled reservoir through the inner tube, in the opposite direction. Each loop has its own pump, gate valve, flowmeter, and temperature and pressure sensors at both ends of the test section.</p>
+<div class="bd">
+<figure><div class="viewer" id="viewer"><div class="load" id="load">Loading 3D model… <span id="lp"></span></div><div class="hint">Drag to rotate · scroll to zoom · click a part</div><div class="pinfo" id="pinfo" hidden></div><div class="vbar"><button class="vbtn" id="spin" aria-pressed="true">Auto-rotate</button><button class="vbtn" id="reset">Reset view</button></div></div><figcaption>My SolidWorks assembly of both loops, exported from the full model. Click any part to identify it.</figcaption></figure>
+<div class="how">
+<div class="h"><b>Hot loop, annulus side</b><span>7/8 in copper (0.745 in ID). 1,500 W immersion heater holds the reservoir at 80 °C.</span></div>
+<div class="c"><b>Cold loop, inner tube</b><span>1/2 in copper (0.436 in ID). Bench-top chiller returns the water to 15 °C.</span></div>
+<div><b>Sealing the ends</b><span>A 7/8 in tee at each end lets the inner tube pass straight through while hot water enters from the side. A soldered reducer closes the tee around the inner tube, backed by a U-cup seal.</span></div>
+<div><b>Pumps</b><span>CAT Pumps direct-drive plunger pumps, one per loop, at 1,750 RPM.</span></div>
+<figure><img src="schematic.png" alt="System schematic: hot and cold storage tanks, chiller, pumps, temperature sensors and flow sensors around the heat exchanger" loading="lazy"><figcaption>My system schematic.</figcaption></figure>
+</div>
+</div>
+<div class="sec">
+<svg viewBox="0 0 520 200" role="img" aria-label="Cross-section of the concentric tubes: cold water in the 0.436 inch inner tube, hot water in the annulus out to 0.745 inch">
+<circle cx="100" cy="100" r="88" fill="var(--cu)"/><circle cx="100" cy="100" r="75" fill="#f3b9a6"/><circle cx="100" cy="100" r="50" fill="var(--cu)"/><circle cx="100" cy="100" r="44" fill="#a9d3ee"/>
+<text x="210" y="50">Outer tube: 0.875 in OD, 0.745 in ID</text>
+<text x="210" y="80" style="fill:var(--hot);font-weight:600">Hot annulus: Dh = 0.245 in</text>
+<text x="210" y="110">Inner tube: 0.500 in OD</text>
+<text x="210" y="140" style="fill:var(--cold);font-weight:600">Cold core: 0.436 in ID</text>
+<text x="210" y="170">Heat-transfer length: 2 m</text>
+</svg>
+<p style="color:var(--mute)">The section is built from standard copper tube and solder fittings rather than a purchased exchanger, which kept it to spec and serviceable. Copper's conductivity (385 W/m·K) makes the wall resistance negligible next to the two convection films.</p>
+</div>
+</div></section>
+
+<style>
+.cost{display:grid;gap:8px}
+.cr{display:grid;grid-template-columns:170px minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:15px}
+.cr i{display:block;height:22px;border-radius:4px;background:var(--sea2)}
+.cr:first-child i{background:var(--acc)}
+.cr em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.tot{margin-top:14px;font-size:15px;color:var(--mute)}
+@media(max-width:560px){.cr{grid-template-columns:110px minmax(0,1fr) 70px;font-size:13px}}
+</style>
+<section id="cost"><div class="wrap">
+<h2>The chiller is over half the budget</h2>
+<p class="lede">Total rig cost from the team's BOM: $11,600.69, all from McMaster-Carr. The bench-top chiller alone is $6,212.58, so it's the first place to look for savings.</p>
+<div class="cost" id="costs"></div>
+<p class="tot">Instruments are 4 temperature sensors, 2 flowmeters and 4 pressure sensors. Tubing and fittings include the 2 m test section.</p>
+</div></section>
+
+<style>
+#test{background:var(--card);border-block:1px solid var(--line)}
+.tp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.tp div{border-top:4px solid var(--sea2);padding-top:10px}
+.tp b{display:block;font-family:Archivo;font-size:17px;margin-bottom:4px}
+.tp b::before{counter-increment:s;content:counter(s) ". ";color:var(--acc)}
+.tp span{font-size:15px;color:var(--mute)}
+.dw{margin-top:32px}
+.dw img{width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:#fff}
+.dw p{font-size:14px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.tp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="test"><div class="wrap">
+<h2>Test plan</h2>
+<p class="lede">The plan I wrote for building and running the rig.</p>
+<div class="tp">
+<div><b>Inspect</b><span>Check every part against the BOM and look for cracks or deformed tube.</span></div>
+<div><b>Solder</b><span>Dry-fit the copper runs and elbows, then solder all joints. Plumb in the pumps and chiller.</span></div>
+<div><b>Leak test</b><span>Run the pumps at 20% over working pressure for 10 minutes and inspect every joint.</span></div>
+<div><b>Instrument</b><span>Install thermocouples, pressure sensors and flowmeters at the test-section ends.</span></div>
+<div><b>Run</b><span>Start the heater and chiller, wait for steady readings, then log data.</span></div>
+</div>
+<div class="dw"><a href="drawing.jpg"><img src="drawing.jpg" alt="Full D-size SolidWorks drawing titled Loops with ballooned assembly and 19-item parts list" loading="lazy"></a><p>D-size assembly drawing with ballooned 19-item parts list and a 1:2 detail of the tee-and-reducer end seal.</p></div>
+</div></section>
+
+<style>
+#next{background:var(--sea);color:var(--salt)}
+#next .lede{color:#b6d6dc}
+.nx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.nx div{border-top:2px solid #ffffff2e;padding-top:10px}
+.nx b{font-family:Archivo;font-size:18px;display:block;margin-bottom:4px}
+.nx span{font-size:15px;color:#d5e6ea}
+footer{background:var(--sea);color:#9fc6ce;font-size:13px;padding:24px 0 36px;border-top:1px solid #ffffff1a}
+footer a{color:#fff}
+@media(max-width:860px){.nx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="next"><div class="wrap">
+<h2>What I'd change in the next iteration</h2>
+<p class="lede">Rerunning the model for this page turned up three things worth fixing before the rig is built.</p>
+<div class="nx">
+<div><b>Use a turbulent correlation at high flow</b><span>Above about 2,300, Reynolds number leaves the laminar range the model assumes. The annulus reaches about 5,500 at 3 L/min, so a correlation such as Gnielinski would give better predictions there.</span></div>
+<div><b>Match the flowmeters to the low end</b><span>The selected flowmeters read 1.51–15.14 L/min, but the test range starts at 0.1 L/min. A lower-range meter would cover the slow, high-effectiveness runs.</span></div>
+<div><b>Cut the chiller cost</b><span>At 54% of the budget, a smaller chiller or a tap-water cold loop could make the rig far cheaper.</span></div>
+</div>
+</div></section>
+<footer><div class="wrap"><a href="../">← All projects · Eligio Montalvo</a><br><br>MEEN 4131 Heat Transfer Laboratory, Texas A&amp;M University–Kingsville, Fall 2026. Model: Incropera et al., <i>Fundamentals of Heat and Mass Transfer</i>, ch. 8 and 11; water properties from EES. CAD in SolidWorks Education Edition with vendor models from McMaster-Carr and CAT Pumps.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(v,d=0)=>v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* cost */
+const COST=[['Chiller',6212.58],['Instruments',1909.04],['Tubing and fittings',1239.18],['Pumps',815.52],['Supports and clamps',594.66],['Heater',415.55],['Reservoirs',414.16]];
+$('costs').innerHTML=COST.map(([n,v])=>`<div class="cr"><span>${esc(n)}</span><i style="width:${(v/6212.58*100).toFixed(1)}%"></i><em>$${fmt(v)}</em></div>`).join('');
+
+/* model: team EES, effectiveness-NTU counterflow */
+const IN=0.0254,Do=0.5*IN,Di=0.436*IN,Dou=0.745*IN,L=2,PI=Math.PI;
+const Ain=PI*Di*Di/4,Ai=PI*Di*L,Ao=PI*Do*L,Aan=PI*(Dou*Dou-Do*Do)/4,Dha=Dou-Do;
+const C={r:999.1,cp:4188,mu:0.0011376,k:0.5888},H={r:971.79,cp:4196.8,mu:0.00035405,k:0.66699};
+const Rw=Math.log(Do/Di)/(2*PI*385*L);
+const nu=g=>3.66+0.065*g/(1+0.004*Math.pow(g,2/3));
+function hx(qh,qc){
+ const Vh=qh/60000,Vc=qc/60000;
+ const Rei=C.r*(Vc/Ain)*Di/C.mu, Rea=H.r*(Vh/Aan)*Dha/H.mu;
+ const Pri=C.cp*C.mu/C.k, Pra=H.cp*H.mu/H.k;
+ const hi=nu(Rei*Pri*Di/L)*C.k/Di, ha=nu(Rea*Pra*Dou/L)*H.k/Dha;
+ const UA=1/(1/(hi*Ai)+Rw+1/(ha*Ao));
+ const Ch=H.r*Vh*H.cp, Cc=C.r*Vc*C.cp, Cmin=Math.min(Ch,Cc), Cr=Cmin/Math.max(Ch,Cc), N=UA/Cmin;
+ const e=Math.abs(1-Cr)<1e-6?N/(1+N):(1-Math.exp(-N*(1-Cr)))/(1-Cr*Math.exp(-N*(1-Cr)));
+ const q=e*Cmin*65;
+ return {Rei,Rea,hi,ha,UA,e,q,tco:15+q/Cc,tho:80-q/Ch};
+}
+
+/* heat map */
+const cv=$('hm'),ctx=cv.getContext('2d');
+const X0=0.1,X1=3,Y0=0.1,Y1=2;
+const stops=[[15,[30,110,170]],[25,[120,190,230]],[35,[246,240,222]],[45,[245,170,120]],[80,[200,60,30]]];
+function col(t){for(let i=1;i<stops.length;i++){if(t<=stops[i][0]){const [a,ca]=stops[i-1],[b,cb]=stops[i],f=Math.max(0,(t-a)/(b-a));return ca.map((v,j)=>Math.round(v+(cb[j]-v)*f));}}return stops[4][1];}
+const GX=192,GY=108; const grid=document.createElement('canvas'); grid.width=GX; grid.height=GY;
+{const g=grid.getContext('2d'),im=g.createImageData(GX,GY);
+ for(let y=0;y<GY;y++)for(let x=0;x<GX;x++){const qh=X0+(X1-X0)*(x+.5)/GX,qc=Y1-(Y1-Y0)*(y+.5)/GY,r=hx(qh,qc),c=col(r.tco),inb=r.tco>=25&&r.tco<=45,k=(y*GX+x)*4,dim=inb?1:0.45;
+  im.data[k]=c[0]*dim+15*(1-dim);im.data[k+1]=c[1]*dim+28*(1-dim);im.data[k+2]=c[2]*dim+32*(1-dim);im.data[k+3]=255;}
+ g.putImageData(im,0,0);}
+function draw(){
+ const w=cv.clientWidth,h=cv.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+ if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0); ctx.imageSmoothingEnabled=true; ctx.drawImage(grid,0,0,w,h);
+ // contour lines 25 and 45
+ ctx.lineWidth=2; ctx.strokeStyle='#0f1c20'; ctx.font='600 12px Inter,sans-serif'; ctx.fillStyle='#0f1c20';
+ for(const T of [25,45]){ctx.beginPath();let started=false;const pts=[];
+  for(let px=0;px<=w;px+=3){const qh=X0+(X1-X0)*px/w;let lo=Y0,hi=Y1;
+   const f=qc=>hx(qh,qc).tco-T; if(f(Y0)*f(Y1)>0){started=false;continue;}
+   for(let i=0;i<30;i++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m;}
+   const py=h*(Y1-lo)/(Y1-Y0); if(!started){ctx.moveTo(px,py);started=true;}else ctx.lineTo(px,py); pts.push([px,py]);}
+  ctx.stroke(); if(pts.length){const m=pts[Math.floor(pts.length*0.6)];ctx.fillStyle='#fff';ctx.fillRect(m[0]+4,m[1]-18,44,16);ctx.fillStyle='#0f1c20';ctx.fillText(T+' °C',m[0]+8,m[1]-6);}}
+ // ticks
+ ctx.fillStyle='#0f1c20cc';ctx.font='11px Inter,sans-serif';
+ [1,2].forEach(v=>{const px=w*(v-X0)/(X1-X0);ctx.fillRect(px,h-6,1,6);ctx.fillText(v,px+3,h-4);});
+ [1].forEach(v=>{const py=h*(Y1-v)/(Y1-Y0);ctx.fillRect(0,py,6,1);ctx.fillText(v,8,py+4);});
+ // point
+ const qh=+$('qh').value,qc=+$('qc').value,px=w*(qh-X0)/(X1-X0),py=h*(Y1-qc)/(Y1-Y0);
+ ctx.beginPath();ctx.arc(px,py,9,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#ff6a3d';ctx.stroke();
+}
+function update(){
+ const qh=+$('qh').value,qc=+$('qc').value,r=hx(qh,qc);
+ $('o_h').textContent=fmt(qh,2)+' L/min';$('o_c').textContent=fmt(qc,2)+' L/min';
+ $('r_tco').textContent=fmt(r.tco,1)+' °C';$('r_tho').textContent=fmt(r.tho,1)+' °C';
+ $('r_q').textContent=fmt(r.q)+' W';$('r_e').textContent=fmt(r.e*100)+'%';
+ const inb=r.tco>=25&&r.tco<=45, f=[];
+ f.push([inb?'':'w',inb?`Cold outlet is inside the 25–45 °C target.`:`Cold outlet is ${r.tco<25?'below':'above'} the 25–45 °C target.`]);
+ f.push(['',`h inner ${fmt(r.hi)} W/m²·K · h annulus ${fmt(r.ha)} W/m²·K · UA ${fmt(r.UA,1)} W/K`]);
+ if(r.Rea>2300||r.Rei>2300)f.push(['w',`Re = ${fmt(Math.max(r.Rea,r.Rei))}: past laminar, so the laminar correlation is approximate here.`]);
+ if(qh<1.51||qc<1.51)f.push(['w','Below the selected flowmeters\' 1.51 L/min minimum.']);
+ $('flags').innerHTML=f.map(([c,t])=>`<div class="${c}">${esc(t)}</div>`).join('');
+ draw();
+}
+function setFrom(e){const b=cv.getBoundingClientRect();const x=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width)),y=Math.min(1,Math.max(0,(e.clientY-b.top)/b.height));
+ $('qh').value=(X0+(X1-X0)*x).toFixed(2);$('qc').value=(Y1-(Y1-Y0)*y).toFixed(2);update();}
+let drag=false;
+cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);setFrom(e);});
+cv.addEventListener('pointermove',e=>{if(drag)setFrom(e);});
+cv.addEventListener('pointerup',()=>drag=false);
+$('qh').addEventListener('input',update);$('qc').addEventListener('input',update);
+const ro=new ResizeObserver(draw);ro.observe(cv);
+update();
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const box=$('viewer');
+function loadParts(ld,parts,onLoad,onProg,onErr){
+ const total=parts.length;let done=0;
+ Promise.all(parts.map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.arrayBuffer();}).then(b=>{done++;onProg({loaded:done,total});return b;})))
+ .then(bs=>{const n=bs.reduce((a,b)=>a+b.byteLength,0),out=new Uint8Array(n);let o=0;bs.forEach(b=>{out.set(new Uint8Array(b),o);o+=b.byteLength;});ld.parse(out.buffer,'',onLoad,onErr);})
+ .catch(onErr);
+}
+
+const INFO=[
+ ['6592N11','chill','Bench-top liquid chiller','6592N11','Cools the cold-loop reservoir back to the 15 °C inlet temperature.'],
+ ['3754K71','tank','5-gallon polyethylene reservoir','3754K71','One reservoir per loop keeps the hot and cold water separate.'],
+ ['3562K17','dark','High-temperature flowmeter','3562K17','One per loop; sets mass flow, Reynolds number and heat duty.'],
+ ['37045K511','steel','Thermocouple probe','37045K511','Four total: inlet and outlet of the test section on each loop.'],
+ ['7473T27','brass','Precision compression fitting','7473T27','Connects the copper tube to the chiller ports.'],
+ ['5520K72','cu','7/8 in copper tee','5520K72','At each end of the test section: the inner tube passes straight through while hot water enters from the side.'],
+ ['5520K307','cu','Copper reducer','5520K307','Closes each tee around the inner tube and holds it centered.'],
+ ['5520K602','cu','1/2 in copper elbow','5520K602','Cold-loop elbow.'],
+ ['5520K604','cu','7/8 in copper elbow','5520K604','Hot-loop elbow.'],
+ ['5135K42','cu','Copper solder fitting','5135K42','Chiller-side fitting.'],
+ ['Copper_U','cu','1/2 in copper U-bend','','Chiller loop return bend.'],
+ ['Hot_','cu','Copper tube, hot loop (7/8 in OD)','8967K29','Outer tube of the 2 m test section and the hot-loop runs.'],
+ ['8967K291','cu','Copper tube, hot loop (7/8 in OD)','8967K291','Hot-loop run.'],
+ ['Cold_','cu','Copper tube, cold loop (1/2 in OD)','8967K5','Inner tube of the test section and the cold-loop runs.'],
+ ['8967K943','cu','Copper tube, cold loop (1/2 in OD)','8967K943','Cold-loop run.'],
+ ['STEP','pump','CAT Pumps direct-drive plunger pump','1XP','One per loop, 1,750 RPM. Vendor CAD model.']];
+const infoOf=n=>INFO.find(r=>n.includes(r[0]))||['','steel','Pipe fitting','','Part of the loop plumbing.'];
+if(window.THREE&&THREE.GLTFLoader){
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.85;
+ box.prepend(renderer.domElement);
+ const scene=new THREE.Scene();
+ const pm=new THREE.PMREMGenerator(renderer); scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.04).texture;
+ const cam=new THREE.PerspectiveCamera(35,1,0.01,60), home=new THREE.Vector3(2.0,1.9,2.2); cam.position.copy(home);
+ const ctl=new THREE.OrbitControls(cam,renderer.domElement); ctl.enableDamping=true; ctl.target.set(0,-0.15,0);
+ ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches; ctl.autoRotateSpeed=0.6; ctl.minDistance=0.5; ctl.maxDistance=9;
+ $('spin').setAttribute('aria-pressed',ctl.autoRotate);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x335566,0.55));
+ const dl=new THREE.DirectionalLight(0xffffff,1.2); dl.position.set(2,4,2); scene.add(dl);
+ const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,envMapIntensity:0.6});
+ const MAT={cu:M(0xb8693f,0.85,0.35),brass:M(0xc9a24a,0.85,0.35),steel:M(0x9aa4ab,0.9,0.3),dark:M(0x30363a,0.3,0.55),chill:M(0x5b636a,0.4,0.5),tank:M(0x7d868c,0.1,0.6),pump:M(0x8d99a6,0.6,0.4)};
+ const parts=[]; let picked=null;
+ loadParts(new THREE.GLTFLoader(),['model-part1.bin','model-part2.bin','model-part3.bin'],g=>{
+  $('load').remove(); scene.add(g.scene);
+  g.scene.traverse(o=>{if(!o.isMesh)return; const name=(o.name||'').split('|')[1]||o.name; const inf=infoOf(name);
+   o.material=MAT[inf[1]].clone(); o.userData={inf,col:o.material.color.getHex()}; parts.push(o);});
+ },e=>{$('lp').textContent=e.total?Math.round(e.loaded/e.total*100)+'%':(e.loaded/1048576).toFixed(1)+' MB';},
+ ()=>{$('load').textContent='The 3D model could not load here. The drawing below shows the assembly.';});
+ function pick(key){picked=key;
+  parts.forEach(o=>{const on=key&&o.userData.inf[2]==key;o.material.color.setHex(on?0xff6a3d:o.userData.col);o.material.emissive.setHex(on?0x8a2a10:0);});
+  const p=$('pinfo'); if(!key){p.hidden=true;return;}
+  const r=parts.find(o=>o.userData.inf[2]==key).userData.inf, n=parts.filter(o=>o.userData.inf[2]==key&&r[1]!='pump').length;
+  p.hidden=false; p.innerHTML=`<div class="k">${r[3]?'McMaster / vendor no. '+esc(r[3]):'Custom part'}${n>1?' · '+n+' in model':''}</div><h3>${esc(r[2])}</h3><div>${esc(r[4])}</div>`;}
+ const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(); let down=null;
+ renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+ renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6){down=null;return;}down=null;
+  const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(ptr,cam);
+  const h=ray.intersectObjects(parts,false)[0];const k=h?h.object.userData.inf[2]:null;pick(k==picked?null:k);if(k){ctl.autoRotate=false;$('spin').setAttribute('aria-pressed','false');}});
+ $('spin').addEventListener('click',e=>{ctl.autoRotate=!ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',ctl.autoRotate);});
+ $('reset').addEventListener('click',()=>{cam.position.copy(home);ctl.target.set(0,-0.15,0);pick(null);});
+ const size=()=>{const w=box.clientWidth,h=box.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();};
+ const rov=new ResizeObserver(size); rov.observe(box); size();
+ let vis=true; const io=new IntersectionObserver(es=>vis=es[0].isIntersecting); io.observe(box);
+ renderer.setAnimationLoop(()=>{if(!vis)return;ctl.update();renderer.render(scene,cam);});
+}else{$('load').textContent='3D viewer unavailable. The drawing below shows the assembly.';}
+}
+</script>
+</body>
+</html>
